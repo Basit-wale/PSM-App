@@ -324,7 +324,7 @@ export function StaffManager({
       </div>
 
       {/* Overview cards */}
-      <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
         <div className="rounded-2xl border border-[#e2e9df] bg-white p-5 shadow-[0_2px_12px_rgba(39,65,48,0.035)]">
           <div className="flex items-center justify-between">
             <p className="text-xs font-medium text-[#829083]">Total staff</p>
@@ -379,6 +379,32 @@ export function StaffManager({
           <p className="mt-1 text-xs text-[#95a094]">
             With organization access
           </p>
+        </div>
+
+        <div className="rounded-2xl border border-[#e2e9df] bg-white p-5 shadow-[0_2px_12px_rgba(39,65,48,0.035)]">
+          <div className="flex items-center justify-between">
+            <p className="text-xs font-medium text-[#829083]">Regular staff</p>
+            <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#edf3eb] text-[#66836a]">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                className="h-5 w-5"
+                stroke="currentColor"
+                strokeWidth="1.7"
+              >
+                <circle cx="9" cy="8" r="3.5" />
+                <path
+                  d="M3 21v-2a6 6 0 0 1 12 0v2M17 8h4m-2-2v4"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                />
+              </svg>
+            </span>
+          </div>
+          <p className="mt-3 text-3xl font-semibold tracking-tight text-[#294638] tabular-nums">
+            {branchStaff.length}
+          </p>
+          <p className="mt-1 text-xs text-[#95a094]">Without login accounts</p>
         </div>
 
         <div className="rounded-2xl border border-[#e2e9df] bg-white p-5 shadow-[0_2px_12px_rgba(39,65,48,0.035)]">
