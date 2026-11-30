@@ -49,6 +49,7 @@ type Props = {
   canApprove: boolean;
   canPay: boolean;
   canManageCategories: boolean;
+  isOwner: boolean;
   currentMemberId: string;
 };
 
@@ -195,6 +196,7 @@ export function ExpenseManager({
   canApprove,
   canPay,
   canManageCategories,
+  isOwner,
 }: Props) {
   const router = useRouter();
   const [isPending, startTransition] = useTransition();
@@ -944,7 +946,8 @@ export function ExpenseManager({
                     <td className="px-4 py-3.5">
                       <div className="flex justify-end gap-1.5">
                         {canApprove &&
-                          expense.submittedByMemberId !== currentMemberId &&
+                          (isOwner ||
+                            expense.submittedByMemberId !== currentMemberId) &&
                           expense.status === "PENDING" && (
                             <>
                               <Button

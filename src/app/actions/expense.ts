@@ -210,7 +210,10 @@ export async function reviewExpense(
 
     if (!expense) throw new Error("EXPENSE_NOT_FOUND");
 
-    if (expense.submittedByMemberId === member.memberId) {
+    if (
+      member.role !== "OWNER" &&
+      expense.submittedByMemberId === member.memberId
+    ) {
       throw new Error("CANNOT_REVIEW_OWN_EXPENSE");
     }
 
@@ -229,9 +232,9 @@ export async function reviewExpense(
         id: expense.id,
         organizationId: member.organizationId,
         status: "PENDING",
-        submittedByMemberId: {
-          not: member.memberId,
-        },
+        ...(member.role === "OWNER"
+          ? {}
+          : { submittedByMemberId: { not: member.memberId } }),
       },
       data: {
         status: decision,

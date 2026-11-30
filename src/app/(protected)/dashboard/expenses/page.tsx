@@ -143,6 +143,7 @@ export default async function ExpensesPage() {
       canApprove={
         isFinancialApprover && hasPermission(context.role, "expenses:approve")
       }
+      isOwner={context.role === MemberRole.OWNER}
       canPay={
         isFinancialApprover && hasPermission(context.role, "accounting:manage")
       }
